@@ -22,14 +22,31 @@ namespace Hospital_Manager.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Login(LoginViewModel model)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return View(model);
-        //    }
-        //   // var res=await signIn.PasswordSignInAsync()
-        //}
+        public async Task<IActionResult> Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var res = await signIn.PasswordSignInAsync(
+                model.UserName,
+                model.Password,
+                model.RememberMe,
+                lockoutOnFailure: false
+                );
+
+            if (res.Succeeded)
+            {
+                return RedirectToAction("Index", "Hospital");
+            }
+            ModelState.AddModelError("", "Invalid name or password");
+            return View(model);
+        }
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
         public IActionResult Index()
         {
             return View();
