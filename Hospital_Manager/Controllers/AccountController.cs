@@ -2,6 +2,7 @@
 using Hospital_Manager.ViewModels.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Hospital_Manager.Controllers
 {
@@ -47,9 +48,42 @@ namespace Hospital_Manager.Controllers
         {
             return View();
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var user = new User
+            { 
+                Id= Guid.NewGuid(),
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                UserName = model.UserName,
+                Email = model.Email
+            };
+            var res=await userManager.CreateAsync(user,model.Password);
+            if (res.Succeeded)
+            {
+                return RedirectToAction("Login");
+            }
+            foreach (var error in res.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+            return View(model);
+        }
         public IActionResult Index()
         {
             return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> LogOut()
+        {
+            await signIn.SignOutAsync();
+            return RedirectToAction("Login", "Account");
         }
     }
 }
