@@ -1,10 +1,11 @@
 using Data_Hospital_Manager;
+using Data_Hospital_Manager.Configurations;
 using Data_Hospital_Manager.Entities;
 using Hospital_Manager.Core.Interfaces;
 using Hospital_Manager.Core.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using Data_Hospital_Manager.Configurations;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,7 +25,35 @@ builder.Services.AddScoped<IDoctorInterface, DoctorService>();
 builder.Services.AddScoped<IPatientInterface, PatientService>();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
 
+{
+
+    var services = scope.ServiceProvider;
+
+
+
+    var roleManager = services
+
+        .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+
+
+
+    var userManager = services
+
+        .GetRequiredService<UserManager<User>>();
+
+
+
+    await IdentitySeeder.SeedRolesAsync(roleManager);
+
+
+
+    await IdentitySeeder.SeedAdminAsync(
+
+        userManager, app.Configuration["Admin:Password"]!);
+
+}
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

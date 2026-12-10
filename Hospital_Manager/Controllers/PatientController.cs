@@ -5,6 +5,7 @@ using Hospital_Manager.Core.Services;
 using Hospital_Manager.Models;
 using Hospital_Manager.ViewModels.Hospital;
 using Hospital_Manager.ViewModels.Patient;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Hospital_Manager.Controllers
 {
+    [Authorize(Roles = "Admin,Doctor")]
     public class PatientController : Controller
     {
         private readonly IPatientInterface ps;

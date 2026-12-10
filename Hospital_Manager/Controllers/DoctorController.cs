@@ -6,21 +6,23 @@ using Hospital_Manager.ViewModels.Doctor;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Hospital_Manager.Controllers
 {
+    [Authorize]
     public class DoctorController : Controller
     {
         private readonly IDoctorInterface ds;
         private readonly IHospitalService hs;
 
+        
         public DoctorController(IDoctorInterface context, IHospitalService hs)
         {
             this.ds = context;
             this.hs = hs;
         }
 
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var doctors = await ds.GetAllDoctorsAsync();
@@ -42,6 +44,7 @@ namespace Hospital_Manager.Controllers
             return View(model);
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetFilteredDoctors(string? search,string? specialty,string? sortord)
         {
             var doctors=await ds.GetAllDoctorsAsync(search,specialty,sortord);
@@ -55,6 +58,7 @@ namespace Hospital_Manager.Controllers
             }).ToList();
             return Json(res);
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var doctor = await ds.GetDoctorDetailsAsync(id);
@@ -90,6 +94,7 @@ namespace Hospital_Manager.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles ="Amin")]
         public async Task<IActionResult> Create(DoctorCreateViewModel model)
         {
             if (ModelState.IsValid)
@@ -115,7 +120,7 @@ namespace Hospital_Manager.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Amin")]
         public async Task<IActionResult> Edit(int id)
         {
             var doctor = await ds.GetDoctorByIdAsync(id);
@@ -145,6 +150,7 @@ namespace Hospital_Manager.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Amin")]
         public async Task<IActionResult> Edit(int id, DoctorEditViewModel model)
         {
             if (id != model.Id)
@@ -180,7 +186,7 @@ namespace Hospital_Manager.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Amin")]
         public async Task<IActionResult> Delete(int id)
         {
             var doctor = await ds.GetDoctorByIdAsync(id);
@@ -202,6 +208,7 @@ namespace Hospital_Manager.Controllers
 
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Amin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await ds.DeleteDoctorAsync(id);
