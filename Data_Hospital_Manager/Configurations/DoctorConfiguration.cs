@@ -29,7 +29,8 @@ namespace Data_Hospital_Manager.Configurations
                 Specialty = "Cardiology",
                 Email = "ivan.petrov@stgeorgehospital.bg",
                 PhoneNumber = "359888123456",
-                HospitalId = 1
+                HospitalId = 1,
+                IsAccepted = true
             },
             new Doctor
             {
@@ -39,7 +40,8 @@ namespace Data_Hospital_Manager.Configurations
                 Specialty = "Neurology",
                 Email = "elena.dimitrova@tokudahospital.bg",
                 PhoneNumber = "359889234567",
-                HospitalId = 2
+                HospitalId = 2,
+                IsAccepted = true
             },
             new Doctor
             {
@@ -49,7 +51,8 @@ namespace Data_Hospital_Manager.Configurations
                 Specialty = "Orthopedics",
                 Email = "georgi.stoyanov@mbal-kazanlak.bg",
                 PhoneNumber = "359887345678",
-                HospitalId = 3
+                HospitalId = 3,
+                IsAccepted = true
             }
         );
         }

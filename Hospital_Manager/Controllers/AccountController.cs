@@ -3,7 +3,7 @@ using Hospital_Manager.ViewModels.User;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Hospital_Manager.Controllers
 {
     public class AccountController : Controller
@@ -85,5 +85,11 @@ namespace Hospital_Manager.Controllers
             await signIn.SignOutAsync();
             return RedirectToAction("Login", "Account");
         }
+        [AllowAnonymous]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
     }
+
 }

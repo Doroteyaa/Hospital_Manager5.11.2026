@@ -106,7 +106,8 @@ namespace Hospital_Manager.Controllers
                     Specialty = model.Specialty,
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
-                    HospitalId = model.HospitalId
+                    HospitalId = model.HospitalId,
+                    IsAccepted=true
                 };
 
                 ds.AddDoctorAsync(doctor);
@@ -139,6 +140,7 @@ namespace Hospital_Manager.Controllers
                 Email = doctor.Email,
                 PhoneNumber = doctor.PhoneNumber,
                 HospitalId = doctor.HospitalId
+               
             };
 
             ViewBag.Hospitals = new SelectList(
