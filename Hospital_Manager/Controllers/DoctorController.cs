@@ -66,7 +66,12 @@ namespace Hospital_Manager.Controllers
             {
                 return NotFound();
             }
-
+            List<string> patients= new List<string>();
+            if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+            {
+                patients = doctor.DPatients
+                .Select(x => x.Patient.FirstName + " " + x.Patient.LastName).ToList();
+            }
             var model = new DoctorDetailsViewModel
             {
                 Id = doctor.Id,
@@ -76,8 +81,7 @@ namespace Hospital_Manager.Controllers
                 Email = doctor.Email,
                 PhoneNumber = doctor.PhoneNumber,
                 HospitalName = doctor.Hospital.Name,
-                Patients = doctor.DPatients
-                .Select(x => $"{x.Patient.FirstName} {x.Patient.LastName}").ToList()
+                Patients =patients
             };
 
             return View(model);

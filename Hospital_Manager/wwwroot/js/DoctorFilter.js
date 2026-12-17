@@ -32,9 +32,9 @@
         });
 
         let actionsTd = document.createElement("td");
-        let actions = ["Edit", "Details", "Delete"];
-
-        actions.forEach((action, index) => {
+        //let actions = ["Edit", "Details", "Delete"];
+        let allowedActions = isAdmin ? ["Edit", "Details", "Delete"] : ["Details"];
+        allowedActions.forEach((action, index) => {
             if (index > 0) {
                 actionsTd.appendChild(document.createTextNode(" | "));
             }

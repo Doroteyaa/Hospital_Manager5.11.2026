@@ -4,17 +4,20 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Authorization;
+using Hospital_Manager.Core.Interfaces;
+using Microsoft.AspNetCore.Mvc.Rendering;
 namespace Hospital_Manager.Controllers
 {
     public class AccountController : Controller
     {
         private readonly SignInManager<User> signIn;
         private readonly UserManager<User> userManager;
-
-        public AccountController(SignInManager<User> signIn, UserManager<User> userManager)
+        private readonly IHospitalService hosp;
+        public AccountController(SignInManager<User> signIn, UserManager<User> userManager,IHospitalService hosp)
         {
             this.signIn = signIn;
             this.userManager = userManager;
+            this.hosp = hosp;
         }
         [HttpGet]
         public IActionResult Login()
@@ -43,9 +46,17 @@ namespace Hospital_Manager.Controllers
             ModelState.AddModelError("", "Invalid name or password");
             return View(model);
         }
-        [HttpGet]
-        public IActionResult Register()
+        private async Task PopulateRegisterHospitals()
         {
+            ViewBag.Hospitals = new SelectList(await hosp.GetAllHospitalsAsync(),
+                "Id",
+                "Name");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Register()
+        {
+            await PopulateRegisterHospitals();
             return View();
         }
         [HttpPost]

@@ -38,6 +38,16 @@
         <input asp-for="ConfirmPassword" type="password" class="form-control" />
         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
     </div>
+    <div class="mb-3">
+       <label asp-for="Role"> Register as</label>
+       <select asp-for="Role" class="form-select" id="roleSelect">
+           <option value="">Choose role</option>
+            <option value="Patient">Patient</option>
+            <option value="Doctor">Doctor</option>
+       </select>
+       <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+    <div></div>
     <button type="submit" class="btn btn-success">Register</button>
     <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Login</a>
 </form>
